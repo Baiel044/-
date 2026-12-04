@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F2B4D">
+<title>Боз Үй Код — HTML жана CSS үйрөнүүчү оюн</title>
+<link rel="icon" href="img/boz-uy.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#" id="brandLink">
+    <img src="img/boz-uy.svg" alt="" class="logo">
+    <span class="brand-text">
+      <span class="brand-name">Боз Үй Код</span>
+      <span class="brand-sub" data-i18n="sub">HTML жана CSS үйрөнүүчү оюн</span>
+    </span>
+  </a>
+
+  <nav class="level-nav" aria-label="Деңгээлдер">
+    <button id="prevBtn" class="nav-arrow" aria-label="◀">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button id="levelBtn" class="level-btn" aria-haspopup="dialog">Деңгээл 1 / 150</button>
+    <button id="navNext" class="nav-arrow" aria-label="▶">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </nav>
+
+  <div class="top-right">
+    <div class="ring" id="progressBox" title="Өтүлгөн деңгээлдер">
+      <svg viewBox="0 0 44 44" aria-hidden="true">
+        <circle class="ring-bg" cx="22" cy="22" r="18"/>
+        <circle class="ring-fill" id="progressRing" cx="22" cy="22" r="18"/>
+        <path class="ring-tunduk" d="M15 22h14M22 15v14M17 17l10 10M27 17l-10 10"/>
+      </svg>
+      <span id="progressText">0 / 150</span>
+    </div>
+    <button class="nav-arrow music-btn" id="musicBtn" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 18V6l10-2v12"/>
+        <circle cx="6.5" cy="18" r="2.5"/>
+        <circle cx="16.5" cy="16" r="2.5"/>
+      </svg>
+    </button>
+    <button class="nav-arrow sound-btn" id="soundBtn" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/>
+        <path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>
+        <path class="mute" d="M16 9l5 6M21 9l-5 6"/>
+      </svg>
+    </button>
+    <div class="lang-switch" role="group" aria-label="Тил / Язык">
+      <button data-lang="ky" class="on">KG</button>
+      <button data-lang="ru">RU</button>
+    </div>
+  </div>
+</header>
+<div class="band" aria-hidden="true"></div>
+
+<main class="layout">
+  <section class="panel">
+    <div class="lesson-head">
+      <div class="sec-row">
+        <span id="sectionTag"></span>
+        <span class="sec-count" id="secCount"></span>
+      </div>
+      <div class="sec-bar"><span id="secBar"></span></div>
+      <h1 class="level-title">
+        <span class="level-num" id="levelNum">1</span>
+        <span id="levelTitle"></span>
+      </h1>
+    </div>
+
+    <div class="desc" id="desc"></div>
+
+    <div class="editor" id="editor">
+      <div class="gutter" id="gutter"></div>
+      <div class="code">
+        <pre class="fixed" id="preCode"></pre>
+        <div class="answer-wrap">
+          <pre class="hl" id="answerHl" aria-hidden="true"></pre>
+          <textarea id="answer" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Кодуңду ушул жерге жаз"></textarea>
+        </div>
+        <pre class="fixed" id="postCode"></pre>
+      </div>
+    </div>
+
+    <div class="actions">
+      <p class="status" id="status" role="status"></p>
+      <button id="nextBtn" class="btn primary" disabled data-i18n="next">Кийинки деңгээл</button>
+    </div>
+    <div class="tools">
+      <button id="hintBtn" class="link-btn" data-i18n="hint">Жоопту көрсөт</button>
+      <button id="resetBtn" class="link-btn" data-i18n="reset">Тазалоо</button>
+      <span class="kbd-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> <span data-i18n="kbd">кийинки деңгээл</span></span>
+    </div>
+  </section>
+
+  <section class="stage-wrap">
+    <div class="clouds" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="mountains" aria-hidden="true"></div>
+    <div class="stage" id="stage">
+      <div class="view view-target">
+        <div class="view-label" data-i18n="target">Максат</div>
+        <iframe id="targetFrame" sandbox="allow-same-origin" title="Максат / Цель"></iframe>
+      </div>
+      <div class="view view-player">
+        <div class="view-label" data-i18n="yours">Сенин натыйжаң</div>
+        <iframe id="playerFrame" sandbox="allow-same-origin" title="Натыйжа / Результат"></iframe>
+      </div>
+      <div class="win-badge" id="winBadge" data-i18n="win">Азамат!</div>
+    </div>
+  </section>
+</main>
+
+<div class="menu" id="menu" hidden>
+  <div class="menu-box" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+    <div class="menu-head">
+      <h2 id="menuTitle" data-i18n="levels">Деңгээлдер</h2>
+      <button class="nav-arrow" id="menuClose" aria-label="✕">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div id="menuBody"></div>
+    <div class="menu-foot">
+      <button class="link-btn danger" id="resetAll" data-i18n="resetAll">Бардык прогрессти өчүрүү</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/levels.js"></script>
+<script src="js/levels-ru.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/highlight.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
