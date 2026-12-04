@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96" width="240" height="192">
+  <defs>
+    <linearGradient id="w" x1="0" x2="1">
+      <stop offset="0" stop-color="#a99f8e"/>
+      <stop offset=".3" stop-color="#ece5d6"/>
+      <stop offset=".6" stop-color="#f7f2e8"/>
+      <stop offset="1" stop-color="#9d9483"/>
+    </linearGradient>
+    <linearGradient id="r" x1="0" x2="1">
+      <stop offset="0" stop-color="#b3aa98"/>
+      <stop offset=".35" stop-color="#f1ebdf"/>
+      <stop offset=".65" stop-color="#e9e2d3"/>
+      <stop offset="1" stop-color="#a39a88"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="60" cy="86" rx="55" ry="7" fill="rgba(0,0,0,.22)"/>
+  <!-- wall (kerege covered with felt) -->
+  <path d="M12 50 Q60 62 108 50 L108 78 Q60 94 12 78 Z" fill="url(#w)" stroke="#5e5140" stroke-width="1"/>
+  <!-- reed mat (chiy) at the bottom -->
+  <path d="M12 72 Q60 87 108 72 L108 78 Q60 94 12 78 Z" fill="#c8a46a"/>
+  <path d="M20 75v5M28 77v5M36 78.5v5M44 79.5v5M52 80v5M68 80v5M76 79.5v5M84 78.5v5M92 77v5M100 75v5" stroke="#9c7a44" stroke-width=".7"/>
+  <!-- ornamental belt -->
+  <path d="M12 53 Q60 65 108 53 L108 59 Q60 71 12 59 Z" fill="#d62828"/>
+  <path d="M12 56 Q60 68 108 56" stroke="#fff6dc" stroke-width="1.2" stroke-dasharray="2.5 2.5" fill="none"/>
+  <path d="M12 65.5 Q60 79 108 65.5" stroke="#7d6c55" stroke-width=".8" fill="none"/>
+  <!-- roof -->
+  <path d="M9 51 C18 36 38 20 48 15 Q60 12 72 15 C82 20 102 36 111 51 Q60 63 9 51 Z" fill="url(#r)" stroke="#5e5140" stroke-width="1"/>
+  <path d="M50 15.5 Q36 34 26 54 M55 15 Q50 36 46 57.5 M65 15 Q70 36 74 57.5 M70 15.5 Q84 34 94 54" stroke="#7d6c55" stroke-width=".8" fill="none" opacity=".8"/>
+  <path d="M9 51 Q60 63 111 51 L109 46.5 Q60 58 11 46.5 Z" fill="#d62828"/>
+  <path d="M11 48.8 Q60 60.5 109 48.8" stroke="#fff6dc" stroke-width="1" stroke-dasharray="1.5 3" fill="none"/>
+  <!-- tunduk -->
+  <path d="M50 14 Q60 3 70 14 M54 14.5 Q60 6.5 66 14.5 M60 14 V6" stroke="#6b4a2b" stroke-width="1.6" fill="none"/>
+  <ellipse cx="60" cy="14.5" rx="12.5" ry="3.2" fill="#6b4a2b"/>
+  <ellipse cx="60" cy="14.3" rx="9.5" ry="2" fill="#2e2015"/>
+  <!-- carved wooden door -->
+  <rect x="50.5" y="61.5" width="19" height="23.5" fill="#7a4b22" stroke="#3d2511" stroke-width="1"/>
+  <rect x="52.5" y="63.5" width="7" height="19.5" fill="#d62828"/>
+  <rect x="60.5" y="63.5" width="7" height="19.5" fill="#d62828"/>
+  <path d="M56 68 l2 3 -2 3 -2 -3Z M64 68 l2 3 -2 3 -2 -3Z M56 76 l2 3 -2 3 -2 -3Z M64 76 l2 3 -2 3 -2 -3Z" fill="#f2c94c"/>
+</svg>
