@@ -132,7 +132,8 @@ button { font: inherit; color: inherit; }
 .layout {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(360px, 42%) 1fr;
+  /* on very wide screens the task column stops growing; the meadow takes the rest */
+  grid-template-columns: minmax(360px, min(42%, 760px)) 1fr;
   min-height: 0;
 }
 
@@ -141,7 +142,10 @@ button { font: inherit; color: inherit; }
   overflow-y: auto;
   display: flex;
   flex-direction: column;
+  scrollbar-width: thin; scrollbar-color: var(--indigo-line) transparent;
 }
+/* on a short screen the panel scrolls; nothing in it (above all the editor) may be squeezed flat */
+.panel > * { flex-shrink: 0; }
 
 /* lesson head */
 .sec-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: var(--wool-dim); }
@@ -404,6 +408,7 @@ kbd {
 @media (max-width: 960px) {
   .top { grid-template-columns: 1fr auto; padding: 8px 14px; row-gap: 8px; }
   .brand-sub { display: none; }
+  .brand-name { white-space: nowrap; }
   .logo { width: 44px; }
   .level-nav { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
   .top-right { gap: 10px; }
@@ -411,7 +416,7 @@ kbd {
 
   html, body { height: auto; }
   .layout { display: flex; flex-direction: column; flex: none; }
-  .layout > *, .panel > * { flex-shrink: 0; }
+  .layout > * { flex-shrink: 0; }
   .panel { display: contents; }
   .lesson-head, .desc, .editor, .actions, .tools { margin-left: 16px; margin-right: 16px; }
   .lesson-head { order: 1; margin-top: 20px; }
@@ -421,11 +426,66 @@ kbd {
   .actions { order: 5; }
   .tools { order: 6; margin-bottom: 28px; }
   .stage { margin: 70px 12px 12px; }
-  .stage.split { flex-direction: column; }
-  .stage.split .view { min-height: 150px; }
+  /* a tablet has room for "Максат" and "Сенин натыйжаң" side by side */
+  .stage.split .view { min-height: 200px; }
   .level-num { font-size: 42px; }
   .level-title { font-size: 25px; }
   .kbd-hint { display: none; }
+  .desc { max-width: none; }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 600px) {
+  .top { padding: 8px 10px; column-gap: 8px; }
+  .brand { gap: 8px; }
+  .logo { width: 34px; }
+  .brand-name { font-size: 20px; }
+  .top-right { gap: 2px; }
+  .ring svg { width: 32px; height: 32px; }
+  .nav-arrow { width: 36px; height: 36px; }
+  .lang-switch button { padding: 5px 9px; font-size: 12px; }
+  .level-btn { font-size: 16px; min-width: 150px; padding: 5px 14px; }
+
+  .lesson-head, .desc, .editor, .actions, .tools { margin-left: 12px; margin-right: 12px; }
+  .lesson-head { margin-top: 16px; }
+  .level-num { font-size: 36px; }
+  .level-title { font-size: 22px; gap: 10px; }
+  .desc { font-size: 15.5px; line-height: 1.6; }
+  .desc ul.vals li { grid-template-columns: minmax(92px, max-content) 1fr; gap: 8px; }
+
+  .stage-wrap { min-height: 330px; margin-top: 14px; }
+  .stage { margin: 60px 10px 10px; }
+  .stage.split { flex-direction: column; gap: 10px; }
+  .stage.split .view { min-height: 140px; }
+  .win-badge { font-size: 20px; padding: 8px 22px; }
+
+  /* 16px keeps iPhone from zooming in when the editor gets focus */
+  .editor { font-size: 16px; }
+  .gutter { min-width: 34px; padding-left: 6px; padding-right: 6px; }
+  .code { padding-right: 8px; }
+
+  /* the status gets the whole line, the button is a big full-width target */
+  .actions { flex-wrap: wrap; gap: 10px; }
+  .status { flex-basis: 100%; }
+  .btn.primary { width: 100%; padding: 14px 20px; }
+  .tools { gap: 22px; }
+  .link-btn { padding: 6px 0; }
+
+  .menu { padding: 16px 8px; }
+  .menu-box { padding: 16px 14px 18px; }
+  .menu-grid { grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); }
+}
+
+/* the narrowest phones (320–380px): the yurt logo alone stands for the name */
+@media (max-width: 380px) {
+  .brand-text { display: none; }
+  .logo { width: 38px; }
+}
+
+/* phone turned sideways: little height, so the meadow stays compact */
+@media (max-height: 500px) and (orientation: landscape) {
+  .stage-wrap { min-height: 300px; }
+  .stage { margin-top: 56px; }
 }
 
 /* =====================================================================

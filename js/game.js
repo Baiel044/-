@@ -378,15 +378,18 @@
   }
 
   /* ---------------- UI ---------------- */
+  const NARROW = window.matchMedia('(max-width: 960px)');
   function updateGutter() {
     const n = (level.pre ? level.pre.split('\n').length - 1 : 0) +
       els.answer.value.split('\n').length +
       (level.post ? level.post.split('\n').length : 0);
-    const total = Math.max(n, 10);
+    // on a phone, empty numbered lines only push the buttons further down
+    const total = Math.max(n, NARROW.matches ? 3 : 10);
     let s = '';
     for (let i = 1; i <= total; i++) s += i + '\n';
     els.gutter.textContent = s;
   }
+  NARROW.addEventListener('change', () => { if (level) { updateGutter(); sizeAnswer(); } });
 
   function sizeAnswer() {
     const lines = els.answer.value.split('\n').length;
